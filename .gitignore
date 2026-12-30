@@ -1,0 +1,22 @@
+# Secrets (safety net)
+**/.credentials.json
+.claude.json*
+**/.ssh/
+**/.npmrc
+*.pem
+*.key
+*_history
+
+# Local overrides
+*.local
+
+# App state and generated files
+**/nvim/plugin/
+.zfunc/
+.zcompdump*
+
+# Junk
+.DS_Store
+*.bak
+*.bkp
+*.tmp.*

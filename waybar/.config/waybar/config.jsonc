@@ -1,0 +1,132 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 0,
+
+  "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "idle_inhibitor",
+    "power-profiles-daemon",
+    "cpu",
+    "memory",
+    "temperature",
+    "pulseaudio",
+    "pulseaudio#mic",
+    "battery",
+    "custom/charge",
+    "tray"
+  ],
+
+  // Title of the focused window (replaces Sway's blue title bar)
+  "sway/window": {
+    "format": "{title}",
+    "max-length": 50,
+    "rewrite": {
+      "(.*) — Mozilla Firefox": "$1",
+      "(.*) - Mozilla Firefox": "$1"
+    },
+    "tooltip": false
+  },
+
+  // Day, date and time; hover for a calendar
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  // Eye open = screen stays awake, eye closed = normal sleep
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "\uf06e",
+      "deactivated": "\uf070"
+    },
+    "tooltip-format-activated": "Screen will stay on",
+    "tooltip-format-deactivated": "Screen can sleep normally"
+  },
+
+  // Power mode: click to cycle (gauge = performance, scale = balanced, leaf = saver)
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "\uf24e",
+      "performance": "\uf625",
+      "balanced": "\uf24e",
+      "power-saver": "\uf06c"
+    }
+  },
+
+  "cpu": {
+    "format": "\uf2db  {usage}%",
+    "interval": 2
+  },
+
+  // RAM in GB
+  "memory": {
+    "format": "\uf538  {used:0.1f}/{total:0.1f}G",
+    "interval": 5
+  },
+
+  // CPU package temperature from the Intel coretemp sensor
+  "temperature": {
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 90,
+    "format": "\uf2c9 {temperatureC}°C",
+    "interval": 3
+  },
+
+  // Speaker: green icon when on, red when muted
+  // Click: mute/unmute | Scroll: volume
+  "pulseaudio": {
+    "format": "<span color='#a6d189'>{icon}</span> {volume}%",
+    "format-muted": "<span color='#e78284'>\uf6a9</span> {volume}%",
+    "format-icons": {
+      "headphone": "\uf025",
+      "default": ["\uf026", "\uf027", "\uf028"]
+    },
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "scroll-step": 5
+  },
+
+  // Microphone: its own button, independent of the speaker
+  // Click: mute/unmute | Scroll: mic level
+  "pulseaudio#mic": {
+    "format": "{format_source}",
+    "format-muted": "{format_source}",
+    "format-source": "<span color='#a6d189'>\uf130</span> {volume}%",
+    "format-source-muted": "<span color='#e78284'>\uf131</span> {volume}%",
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
+    "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -5%",
+    "tooltip-format": "Microphone {source_volume}%"
+  },
+
+  // Battery icon fills with charge; bolt while charging, plug when full on AC
+  "battery": {
+    "states": { "warning": 25, "critical": 10 },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "\uf0e7  {capacity}%",
+    "format-plugged": "\uf1e6  {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "tooltip-format": "{timeTo}",
+    "interval": 30
+  },
+
+  // Icon to select charge limit of 80%
+  "custom/charge": {
+    "exec": "~/.config/waybar/scripts/charge-limit.sh",
+    "on-click": "~/.config/waybar/scripts/charge-limit.sh toggle",
+    "return-type": "json",
+    "interval": 60,
+    "signal": 8
+  },
+
+  "tray": {
+    "spacing": 10
+  }
+}

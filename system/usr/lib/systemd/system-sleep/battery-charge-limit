@@ -1,0 +1,16 @@
+#!/bin/sh
+# /usr/lib/systemd/system-sleep/battery-charge-limit
+# Some ASUS laptops reset the charge limit on suspend; save it before sleep, restore after.
+state=/run/battery-charge-limit
+case "$1" in
+  pre)
+    for f in /sys/class/power_supply/BAT?/charge_control_end_threshold; do
+      [ -e "$f" ] && cat "$f" > "$state"
+    done ;;
+  post)
+    [ -f "$state" ] || exit 0
+    for f in /sys/class/power_supply/BAT?/charge_control_end_threshold; do
+      [ -e "$f" ] && cat "$state" > "$f"
+    done ;;
+esac
+exit 0
