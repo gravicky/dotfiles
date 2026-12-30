@@ -146,10 +146,10 @@ output * bg /usr/share/backgrounds/default.jxl fill
 # Layout stuff:
 #
     # You can "split" the current object of your focus with
-    # $mod+b or $mod+v, for horizontal and vertical splits
+    # $mod+b or $mod+Shift+b, for horizontal and vertical splits
     # respectively.
     bindsym $mod+b splith
-    # bindsym $mod+v splitv (now used for showing copy clipboard)
+    bindsym $mod+Shift+b splitv
 
     # Switch the current container between different layout styles
     bindsym $mod+s layout stacking
