@@ -158,6 +158,7 @@ Toggle them off with `<leader>ih` if they feel noisy.
 | Key | Action |
 |-----|--------|
 | `<leader>ff` | Find files by name |
+| `<leader>fa` | Find **all** files, including hidden and gitignored (`.env`, `build/`, ...) |
 | `<leader>fg` | Live grep (search text across all files) |
 | `<leader>fo` | **Recent files** — fastest way to reopen files you had open |
 | `<leader>fb` | Switch between open buffers |

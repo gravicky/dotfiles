@@ -64,7 +64,7 @@ Plugins are defined in `lua/plugins.lua` with lazy-loading via events/commands/k
 - `<leader>e` diagnostic float, `[d`/`]d` prev/next diagnostic
 
 ### Telescope
-- `<leader>ff` find files, `<leader>fg` live grep, `<leader>fb` buffers
+- `<leader>ff` find files, `<leader>fa` find all files (hidden + gitignored), `<leader>fg` live grep, `<leader>fb` buffers
 - `<leader>fh` help, `<leader>fd` diagnostics, `<leader>fr` LSP references
 - `<leader>fo` recent files, `<leader>f.` resume last picker
 - `<leader>fs` document symbols, `<leader>fw` workspace symbols
